@@ -1,0 +1,14 @@
+# Python environment and cache
+/env/
+__pycache__/
+*.pyc
+
+# Datasets
+/data-preperation/data/
+/data-preperation/cleaned_v2/shards/
+/data-preperation/cleaned_v2/rejected/
+/data-preperation/cleaned_v2/index.sqlite
+
+# Tokenizer intermediate and generated data
+/data-preperation/tokenization/intermediate/
+/data-preperation/tokenization/tokenized/

@@ -1,0 +1,32 @@
+Tessera-LM v0.1 — Final Architecture
+- Architecture: Decoder-only Transformer
+- Training data: ~2B tokens
+- Tokenizer: Custom BPE (cl100k_base-inspired approach, independently trained)
+- Vocabulary size: 32,000
+- Context window: 2,048 tokens
+- Transformer blocks: 8
+- Hidden dimension (d_model): 512
+- Attention: Grouped Query Attention (GQA)
+- Query heads: 8
+- Key heads: 4
+- Value heads: 4
+- Head dimension: 64
+- Positional encoding: RoPE
+- Attention mask: Causal
+- Normalization: RMSNorm (Pre-Norm)
+- FFN architecture: SwiGLU
+- FFN intermediate dimension: 1,024
+- Residual connections: Yes
+- Dropout: 0.0 initially
+- Final normalization: RMSNorm
+- Output projection: 512 → 32,000
+- Embedding weight tying: Yes
+- Training objective: Causal Language Modelling (Next-Token Prediction)
+- Optimizer: AdamW
+- Learning rate scheduler: Cosine decay with warmup
+- Precision: BF16 (where supported)
+- Gradient clipping: 1.0
+- Attention optimization: FlashAttention / SDPA
+- Inference optimization: KV caching
+- Estimated parameters: ~41.5M
+- Estimated BF16 model weight size: ~83 MB

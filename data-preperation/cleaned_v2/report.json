@@ -1,0 +1,123 @@
+{
+  "totals": {
+    "bytes_read": 7299745046,
+    "input_documents": 1691449,
+    "input_text_bytes": 7276064760,
+    "kept_bytes": 7261634228,
+    "kept_documents": 1688162,
+    "exact_duplicate": 3264,
+    "rejected_documents": 3287,
+    "normalized_duplicate": 11,
+    "corrupted_text": 11,
+    "excessive_control_characters": 1
+  },
+  "sources": [
+    {
+      "path": "D:\\Projects\\Tessera-LM\\data-preperation\\data\\python_edu.txt",
+      "size": 399999932,
+      "mtime_ns": 1797944086519567900,
+      "sample_sha256": "cc2e00ea450ecabc7d9edfb0cb10c80055a5d56a50b72a4e6f46215e34256d11",
+      "source_id": 0,
+      "statistics": {
+        "bytes_read": 399999932,
+        "input_documents": 250183,
+        "input_text_bytes": 396497370,
+        "kept_bytes": 396497370,
+        "kept_documents": 250183
+      },
+      "progress": {
+        "byte_offset": 399999932,
+        "documents": 250183,
+        "finished": true
+      }
+    },
+    {
+      "path": "D:\\Projects\\Tessera-LM\\data-preperation\\data\\wikipedia_en.txt",
+      "size": 999998195,
+      "mtime_ns": 1797944159692935600,
+      "sample_sha256": "fbd0be26ec226ba6b0368a50228bd21170947966d7cc92e9abee1713a9128499",
+      "source_id": 1,
+      "statistics": {
+        "bytes_read": 999998195,
+        "input_documents": 233070,
+        "input_text_bytes": 996735215,
+        "kept_bytes": 996730676,
+        "kept_documents": 232991,
+        "exact_duplicate": 72,
+        "rejected_documents": 79,
+        "normalized_duplicate": 7
+      },
+      "progress": {
+        "byte_offset": 999998195,
+        "documents": 233070,
+        "finished": true
+      }
+    },
+    {
+      "path": "D:\\Projects\\Tessera-LM\\data-preperation\\data\\fineweb_edu.txt",
+      "size": 4499985825,
+      "mtime_ns": 1797944469179491500,
+      "sample_sha256": "e0eef0b2f04eafdc8788ba87bc7d9812470fe17d8712cee380a2d8c4550dae95",
+      "source_id": 2,
+      "statistics": {
+        "bytes_read": 4499985825,
+        "input_documents": 941515,
+        "input_text_bytes": 4486804615,
+        "kept_bytes": 4473501750,
+        "kept_documents": 938577,
+        "exact_duplicate": 2925,
+        "rejected_documents": 2938,
+        "corrupted_text": 9,
+        "normalized_duplicate": 4
+      },
+      "progress": {
+        "byte_offset": 4499985825,
+        "documents": 941515,
+        "finished": true
+      }
+    },
+    {
+      "path": "D:\\Projects\\Tessera-LM\\data-preperation\\data\\cosmopedia_v2.txt",
+      "size": 999998080,
+      "mtime_ns": 1797944567487825400,
+      "sample_sha256": "158810d429396ef315c8212fe20d1bf422aa1339867c91dcae3b784e6792361e",
+      "source_id": 3,
+      "statistics": {
+        "bytes_read": 999998080,
+        "input_documents": 265630,
+        "input_text_bytes": 996279260,
+        "kept_bytes": 995156138,
+        "kept_documents": 265360,
+        "exact_duplicate": 267,
+        "rejected_documents": 270,
+        "excessive_control_characters": 1,
+        "corrupted_text": 2
+      },
+      "progress": {
+        "byte_offset": 999998080,
+        "documents": 265630,
+        "finished": true
+      }
+    },
+    {
+      "path": "D:\\Projects\\Tessera-LM\\data-preperation\\data\\project_gutenberg.txt",
+      "size": 399763014,
+      "mtime_ns": 1797944603100390500,
+      "sample_sha256": "6889ca72fbadf6609be0f4441c96f8d7358442033f524d8f126dda5842821d60",
+      "source_id": 4,
+      "statistics": {
+        "bytes_read": 399763014,
+        "input_documents": 1051,
+        "input_text_bytes": 399748300,
+        "kept_bytes": 399748294,
+        "kept_documents": 1051
+      },
+      "progress": {
+        "byte_offset": 399763014,
+        "documents": 1051,
+        "finished": true
+      }
+    }
+  ],
+  "retention_percent": 99.80167119897926
+}
