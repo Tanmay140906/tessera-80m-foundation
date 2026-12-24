@@ -1,6 +1,10 @@
 
 import json
 import regex
+from pathlib import Path
+from encoder import encode_hybrid
+
+from artifact_validation import load_validated_artifact
 
 from functools import lru_cache
 
@@ -45,29 +49,83 @@ class TesseraTokenizer:
             for idx in range(256)
         }
 
+        self.vocab_size = vocab_size
+
+        self.vocab = {
+            idx: bytes([idx])
+            for idx in range(256)
+        }
+
         for pair, idx in sorted(
             self.merges.items(),
             key=lambda item: item[1]
         ):
-
             p0, p1 = pair
 
             self.vocab[idx] = (
                 self.vocab[p0] + self.vocab[p1]
             )
 
+        self.byte_to_id = {
+            value: idx
+            for idx, value in self.vocab.items()
+        }
+
+        if len(self.byte_to_id) != len(self.vocab):
+            raise ValueError("Duplicate vocabulary byte sequences")
+
+        # EXISTING: Keep unchanged
         self.special_ids = {
             idx: name.encode("utf-8")
-
-            for name, idx
-            in self.special_tokens.items()
+            for name, idx in self.special_tokens.items()
         }
 
         self.cached_encode_segment = lru_cache(
             maxsize=ENCODER_CACHE_SIZE
         )(self.encode_segment)
+    
+    def token_to_id(self, token):
 
-    def encode_segment(self, segment):
+        if isinstance(token, str):
+
+            if token in self.special_tokens:
+                return self.special_tokens[token]
+
+            token = token.encode("utf-8")
+
+        if not isinstance(token, bytes):
+            raise TypeError("Token must be str or bytes")
+
+        if token not in self.byte_to_id:
+            raise KeyError(f"Token not found: {token!r}")
+
+        return self.byte_to_id[token]
+
+    def id_to_bytes(self, token_id):
+
+        if token_id in self.vocab:
+            return self.vocab[token_id]
+
+        if token_id in self.special_ids:
+            return self.special_ids[token_id]
+
+        raise ValueError(f"Invalid token ID: {token_id}")
+
+    def id_to_token(self, token_id, errors="backslashreplace"):
+
+        return self.id_to_bytes(token_id).decode(
+            "utf-8",
+            errors=errors
+        )
+
+    def get_vocab(self):
+
+        return {
+            **self.vocab,
+            **self.special_ids,
+        }
+
+    def encode_segment_reference(self, segment):
 
         tokens = tuple(segment)
 
@@ -93,6 +151,13 @@ class TesseraTokenizer:
 
         return tokens
 
+    def encode_segment(self, segment):
+        return encode_hybrid(
+            segment=segment,
+            merges=self.merges,
+            byte_to_id=self.byte_to_id,
+            heap_threshold=16
+        )
     def encode(
         self,
         text,
@@ -132,18 +197,62 @@ class TesseraTokenizer:
 
         return output
 
-    def decode(self, tokens, skip_special=True):
+    def encode_batch(
+        self,
+        texts,
+        add_bos=False,
+        add_eos=False
+    ):
 
+        return [
+            self.encode(
+                text,
+                add_bos=add_bos,
+                add_eos=add_eos
+            )
+            for text in texts
+        ]
+
+
+    def encode_iter(
+        self,
+        texts,
+        add_bos=False,
+        add_eos=False
+    ):
+
+        for text in texts:
+
+            yield self.encode(
+                text,
+                add_bos=add_bos,
+                add_eos=add_eos
+            )
+
+
+    def cache_info(self):
+
+        return self.cached_encode_segment.cache_info()
+
+
+    def clear_cache(self):
+
+        self.cached_encode_segment.cache_clear()
+        
+    def decode_bytes(self, tokens, skip_special=True):
         output = bytearray()
 
         for idx in tokens:
 
+            if type(idx) is not int:
+                raise TypeError(
+                    f"Token ID must be an integer: {idx!r}"
+                )
+
             if idx in self.special_ids:
 
                 if not skip_special:
-                    output.extend(
-                        self.special_ids[idx]
-                    )
+                    output.extend(self.special_ids[idx])
 
             elif idx in self.vocab:
 
@@ -155,12 +264,38 @@ class TesseraTokenizer:
                     f"Invalid token ID: {idx}"
                 )
 
-        return output.decode(
-            "utf-8",
-            errors="strict"
+        return bytes(output)
+
+    def decode(
+        self,
+        tokens,
+        skip_special=True,
+        errors="strict"
+    ):
+
+        if errors not in {
+            "strict",
+            "replace",
+            "ignore",
+            "backslashreplace"
+        }:
+            raise ValueError(
+                f"Unsupported UTF-8 error policy: {errors}"
+            )
+
+        raw_bytes = self.decode_bytes(
+            tokens,
+            skip_special=skip_special
         )
 
+        return raw_bytes.decode(
+            "utf-8",
+            errors=errors
+        )
+    
     def save(self, path):
+
+        path = Path(path)
 
         data = {
             "name": TOKENIZER_NAME,
@@ -195,15 +330,11 @@ class TesseraTokenizer:
     @classmethod
     def load(cls, path):
 
-        data = json.loads(
-            path.read_text(encoding="utf-8")
-        )
+        data = load_validated_artifact(path)
 
         merges = {
             (p0, p1): idx
-
-            for p0, p1, idx
-            in data["merges"]
+            for p0, p1, idx in data["merges"]
         }
 
         return cls(
