@@ -1,0 +1,1013 @@
+{
+  "benchmark": "Tessera Encoder Benchmark",
+  "sample": {
+    "documents": 13602,
+    "bytes": 50671800,
+    "seed": 42
+  },
+  "configuration": {
+    "repeats": 3,
+    "thresholds": [
+      16,
+      32,
+      64
+    ],
+    "corpus_bytes": 7261634228
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "win32",
+    "logical_cpus": 12,
+    "total_ram_mib": 16055.359375
+  },
+  "reference": {
+    "status": "success",
+    "implementation": "reference",
+    "threshold": null,
+    "cold_runs": [
+      {
+        "seconds": 12.938228499988327,
+        "documents": 13602,
+        "input_bytes": 50671800,
+        "tokens": 11824299,
+        "documents_per_second": 1051.3031208261837,
+        "tokens_per_second": 913904.0170770418,
+        "mb_per_second": 3.916440338029717,
+        "bytes_per_token": 4.285395692378889,
+        "cache_hits": 9895888,
+        "cache_misses": 390249,
+        "cache_hit_rate_percent": 96.20606842004923,
+        "cache_size": 100000,
+        "estimated_corpus_hours": 0.5150392817942586,
+        "baseline_rss_mib": 128.17578125,
+        "peak_rss_mib": 152.70703125,
+        "additional_rss_mib": 24.53125
+      },
+      {
+        "seconds": 13.69468909999705,
+        "documents": 13602,
+        "input_bytes": 50671800,
+        "tokens": 11824299,
+        "documents_per_second": 993.2317485033618,
+        "tokens_per_second": 863422.229863002,
+        "mb_per_second": 3.700105904559083,
+        "bytes_per_token": 4.285395692378889,
+        "cache_hits": 9895888,
+        "cache_misses": 390249,
+        "cache_hit_rate_percent": 96.20606842004923,
+        "cache_size": 100000,
+        "estimated_corpus_hours": 0.5451521310250863,
+        "baseline_rss_mib": 142.69140625,
+        "peak_rss_mib": 152.75390625,
+        "additional_rss_mib": 10.0625
+      },
+      {
+        "seconds": 14.501954000006663,
+        "documents": 13602,
+        "input_bytes": 50671800,
+        "tokens": 11824299,
+        "documents_per_second": 937.9425696698356,
+        "tokens_per_second": 815359.0198944616,
+        "mb_per_second": 3.494136031597998,
+        "bytes_per_token": 4.285395692378889,
+        "cache_hits": 9895888,
+        "cache_misses": 390249,
+        "cache_hit_rate_percent": 96.20606842004923,
+        "cache_size": 100000,
+        "estimated_corpus_hours": 0.5772873753762771,
+        "baseline_rss_mib": 142.73046875,
+        "peak_rss_mib": 152.75390625,
+        "additional_rss_mib": 10.0234375
+      }
+    ],
+    "warm_runs": [
+      {
+        "seconds": 12.445290499992552,
+        "documents": 13602,
+        "input_bytes": 50671800,
+        "tokens": 11824299,
+        "documents_per_second": 1092.943551619638,
+        "tokens_per_second": 950102.2896980249,
+        "mb_per_second": 4.071564259591234,
+        "bytes_per_token": 4.285395692378889,
+        "cache_hits": 9933295,
+        "cache_misses": 352842,
+        "cache_hit_rate_percent": 96.56973264112659,
+        "cache_size": 100000,
+        "estimated_corpus_hours": 0.4954166237551654,
+        "baseline_rss_mib": 152.69140625,
+        "peak_rss_mib": 152.71484375,
+        "additional_rss_mib": 0.0234375
+      },
+      {
+        "seconds": 13.573277200004668,
+        "documents": 13602,
+        "input_bytes": 50671800,
+        "tokens": 11824299,
+        "documents_per_second": 1002.116128593861,
+        "tokens_per_second": 871145.4739903149,
+        "mb_per_second": 3.73320306167346,
+        "bytes_per_token": 4.285395692378889,
+        "cache_hits": 9933295,
+        "cache_misses": 352842,
+        "cache_hit_rate_percent": 96.56973264112659,
+        "cache_size": 100000,
+        "estimated_corpus_hours": 0.5403190197708363,
+        "baseline_rss_mib": 152.734375,
+        "peak_rss_mib": 153.89453125,
+        "additional_rss_mib": 1.16015625
+      },
+      {
+        "seconds": 13.906297399997129,
+        "documents": 13602,
+        "input_bytes": 50671800,
+        "tokens": 11824299,
+        "documents_per_second": 978.1180143610914,
+        "tokens_per_second": 850283.7714374238,
+        "mb_per_second": 3.6438024114176115,
+        "bytes_per_token": 4.285395692378889,
+        "cache_hits": 9933295,
+        "cache_misses": 352842,
+        "cache_hit_rate_percent": 96.56973264112659,
+        "cache_size": 100000,
+        "estimated_corpus_hours": 0.5535757407065697,
+        "baseline_rss_mib": 152.66796875,
+        "peak_rss_mib": 153.8046875,
+        "additional_rss_mib": 1.13671875
+      }
+    ],
+    "verification": {
+      "sha256": "8775a0fc3e5d90c8fbd09f24de24845fe14a48e232e81ec0603062792d5f67fd",
+      "tokens": 11824299
+    },
+    "cold_summary": {
+      "seconds": {
+        "median": 13.69468909999705,
+        "minimum": 12.938228499988327,
+        "maximum": 14.501954000006663
+      },
+      "documents_per_second": {
+        "median": 993.2317485033618,
+        "minimum": 937.9425696698356,
+        "maximum": 1051.3031208261837
+      },
+      "tokens_per_second": {
+        "median": 863422.229863002,
+        "minimum": 815359.0198944616,
+        "maximum": 913904.0170770418
+      },
+      "mb_per_second": {
+        "median": 3.700105904559083,
+        "minimum": 3.494136031597998,
+        "maximum": 3.916440338029717
+      },
+      "bytes_per_token": {
+        "median": 4.285395692378889,
+        "minimum": 4.285395692378889,
+        "maximum": 4.285395692378889
+      },
+      "cache_hit_rate_percent": {
+        "median": 96.20606842004923,
+        "minimum": 96.20606842004923,
+        "maximum": 96.20606842004923
+      },
+      "cache_size": {
+        "median": 100000,
+        "minimum": 100000,
+        "maximum": 100000
+      },
+      "baseline_rss_mib": {
+        "median": 142.69140625,
+        "minimum": 128.17578125,
+        "maximum": 142.73046875
+      },
+      "peak_rss_mib": {
+        "median": 152.75390625,
+        "minimum": 152.70703125,
+        "maximum": 152.75390625
+      },
+      "additional_rss_mib": {
+        "median": 10.0625,
+        "minimum": 10.0234375,
+        "maximum": 24.53125
+      },
+      "estimated_corpus_hours": {
+        "median": 0.5451521310250863,
+        "minimum": 0.5150392817942586,
+        "maximum": 0.5772873753762771
+      }
+    },
+    "warm_summary": {
+      "seconds": {
+        "median": 13.573277200004668,
+        "minimum": 12.445290499992552,
+        "maximum": 13.906297399997129
+      },
+      "documents_per_second": {
+        "median": 1002.116128593861,
+        "minimum": 978.1180143610914,
+        "maximum": 1092.943551619638
+      },
+      "tokens_per_second": {
+        "median": 871145.4739903149,
+        "minimum": 850283.7714374238,
+        "maximum": 950102.2896980249
+      },
+      "mb_per_second": {
+        "median": 3.73320306167346,
+        "minimum": 3.6438024114176115,
+        "maximum": 4.071564259591234
+      },
+      "bytes_per_token": {
+        "median": 4.285395692378889,
+        "minimum": 4.285395692378889,
+        "maximum": 4.285395692378889
+      },
+      "cache_hit_rate_percent": {
+        "median": 96.56973264112659,
+        "minimum": 96.56973264112659,
+        "maximum": 96.56973264112659
+      },
+      "cache_size": {
+        "median": 100000,
+        "minimum": 100000,
+        "maximum": 100000
+      },
+      "baseline_rss_mib": {
+        "median": 152.69140625,
+        "minimum": 152.66796875,
+        "maximum": 152.734375
+      },
+      "peak_rss_mib": {
+        "median": 153.8046875,
+        "minimum": 152.71484375,
+        "maximum": 153.89453125
+      },
+      "additional_rss_mib": {
+        "median": 1.13671875,
+        "minimum": 0.0234375,
+        "maximum": 1.16015625
+      },
+      "estimated_corpus_hours": {
+        "median": 0.5403190197708363,
+        "minimum": 0.4954166237551654,
+        "maximum": 0.5535757407065697
+      }
+    }
+  },
+  "candidates": [
+    {
+      "status": "success",
+      "implementation": "hybrid",
+      "threshold": 16,
+      "cold_runs": [
+        {
+          "seconds": 11.845329499992658,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1148.3006867819447,
+          "tokens_per_second": 998224.5745048568,
+          "mb_per_second": 4.2777872916098625,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.47153364143306536,
+          "baseline_rss_mib": 128.3671875,
+          "peak_rss_mib": 152.8203125,
+          "additional_rss_mib": 24.453125
+        },
+        {
+          "seconds": 11.987787000005483,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1134.6547949170083,
+          "tokens_per_second": 986362.1200472274,
+          "mb_per_second": 4.226951980376096,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.47720452663136564,
+          "baseline_rss_mib": 142.890625,
+          "peak_rss_mib": 152.953125,
+          "additional_rss_mib": 10.0625
+        },
+        {
+          "seconds": 12.258525400000508,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1109.5951230805817,
+          "tokens_per_second": 964577.5991947212,
+          "mb_per_second": 4.133596688554229,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.4879819611996059,
+          "baseline_rss_mib": 142.9296875,
+          "peak_rss_mib": 152.95703125,
+          "additional_rss_mib": 10.02734375
+        }
+      ],
+      "warm_runs": [
+        {
+          "seconds": 11.554978600004688,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1177.1549278329674,
+          "tokens_per_second": 1023307.736804913,
+          "mb_per_second": 4.385278567281763,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.45997548113327974,
+          "baseline_rss_mib": 152.80859375,
+          "peak_rss_mib": 153.85546875,
+          "additional_rss_mib": 1.046875
+        },
+        {
+          "seconds": 12.084971899996162,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1125.5301305255264,
+          "tokens_per_second": 978429.9953567749,
+          "mb_per_second": 4.192959687396219,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.48107322017720094,
+          "baseline_rss_mib": 152.93359375,
+          "peak_rss_mib": 154.0,
+          "additional_rss_mib": 1.06640625
+        },
+        {
+          "seconds": 12.184038199993665,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1116.3786403761499,
+          "tokens_per_second": 970474.5508764202,
+          "mb_per_second": 4.158867459889148,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.4850168076629819,
+          "baseline_rss_mib": 152.87890625,
+          "peak_rss_mib": 154.0625,
+          "additional_rss_mib": 1.18359375
+        }
+      ],
+      "verification": {
+        "sha256": "8775a0fc3e5d90c8fbd09f24de24845fe14a48e232e81ec0603062792d5f67fd",
+        "tokens": 11824299
+      },
+      "cold_summary": {
+        "seconds": {
+          "median": 11.987787000005483,
+          "minimum": 11.845329499992658,
+          "maximum": 12.258525400000508
+        },
+        "documents_per_second": {
+          "median": 1134.6547949170083,
+          "minimum": 1109.5951230805817,
+          "maximum": 1148.3006867819447
+        },
+        "tokens_per_second": {
+          "median": 986362.1200472274,
+          "minimum": 964577.5991947212,
+          "maximum": 998224.5745048568
+        },
+        "mb_per_second": {
+          "median": 4.226951980376096,
+          "minimum": 4.133596688554229,
+          "maximum": 4.2777872916098625
+        },
+        "bytes_per_token": {
+          "median": 4.285395692378889,
+          "minimum": 4.285395692378889,
+          "maximum": 4.285395692378889
+        },
+        "cache_hit_rate_percent": {
+          "median": 96.20606842004923,
+          "minimum": 96.20606842004923,
+          "maximum": 96.20606842004923
+        },
+        "cache_size": {
+          "median": 100000,
+          "minimum": 100000,
+          "maximum": 100000
+        },
+        "baseline_rss_mib": {
+          "median": 142.890625,
+          "minimum": 128.3671875,
+          "maximum": 142.9296875
+        },
+        "peak_rss_mib": {
+          "median": 152.953125,
+          "minimum": 152.8203125,
+          "maximum": 152.95703125
+        },
+        "additional_rss_mib": {
+          "median": 10.0625,
+          "minimum": 10.02734375,
+          "maximum": 24.453125
+        },
+        "estimated_corpus_hours": {
+          "median": 0.47720452663136564,
+          "minimum": 0.47153364143306536,
+          "maximum": 0.4879819611996059
+        }
+      },
+      "warm_summary": {
+        "seconds": {
+          "median": 12.084971899996162,
+          "minimum": 11.554978600004688,
+          "maximum": 12.184038199993665
+        },
+        "documents_per_second": {
+          "median": 1125.5301305255264,
+          "minimum": 1116.3786403761499,
+          "maximum": 1177.1549278329674
+        },
+        "tokens_per_second": {
+          "median": 978429.9953567749,
+          "minimum": 970474.5508764202,
+          "maximum": 1023307.736804913
+        },
+        "mb_per_second": {
+          "median": 4.192959687396219,
+          "minimum": 4.158867459889148,
+          "maximum": 4.385278567281763
+        },
+        "bytes_per_token": {
+          "median": 4.285395692378889,
+          "minimum": 4.285395692378889,
+          "maximum": 4.285395692378889
+        },
+        "cache_hit_rate_percent": {
+          "median": 96.56973264112659,
+          "minimum": 96.56973264112659,
+          "maximum": 96.56973264112659
+        },
+        "cache_size": {
+          "median": 100000,
+          "minimum": 100000,
+          "maximum": 100000
+        },
+        "baseline_rss_mib": {
+          "median": 152.87890625,
+          "minimum": 152.80859375,
+          "maximum": 152.93359375
+        },
+        "peak_rss_mib": {
+          "median": 154.0,
+          "minimum": 153.85546875,
+          "maximum": 154.0625
+        },
+        "additional_rss_mib": {
+          "median": 1.06640625,
+          "minimum": 1.046875,
+          "maximum": 1.18359375
+        },
+        "estimated_corpus_hours": {
+          "median": 0.48107322017720094,
+          "minimum": 0.45997548113327974,
+          "maximum": 0.4850168076629819
+        }
+      },
+      "exact_equivalence": true,
+      "cold_comparison": {
+        "speedup": 1.1423867557866005,
+        "time_reduction_percent": 12.46397116084902,
+        "throughput_improvement_percent": 14.238675578660072,
+        "ram_change_mib": 0.19921875,
+        "ram_change_percent": 0.13041810510164942
+      },
+      "warm_comparison": {
+        "speedup": 1.1231533935142188,
+        "time_reduction_percent": 10.964966515293696,
+        "throughput_improvement_percent": 12.315339351421905,
+        "ram_change_mib": 0.1953125,
+        "ram_change_percent": 0.12698735205973485
+      }
+    },
+    {
+      "status": "success",
+      "implementation": "hybrid",
+      "threshold": 32,
+      "cold_runs": [
+        {
+          "seconds": 11.976892499995301,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1135.686907100931,
+          "tokens_per_second": 987259.3412694185,
+          "mb_per_second": 4.230796928336785,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.47677084319002316,
+          "baseline_rss_mib": 128.11328125,
+          "peak_rss_mib": 152.58203125,
+          "additional_rss_mib": 24.46875
+        },
+        {
+          "seconds": 12.039857399999164,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1129.747599834608,
+          "tokens_per_second": 982096.2663561797,
+          "mb_per_second": 4.208671109344162,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.47927732210066115,
+          "baseline_rss_mib": 142.57421875,
+          "peak_rss_mib": 152.640625,
+          "additional_rss_mib": 10.06640625
+        },
+        {
+          "seconds": 12.858434599998873,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1057.8270546246113,
+          "tokens_per_second": 919575.3112903057,
+          "mb_per_second": 3.940744077821451,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.511862881490139,
+          "baseline_rss_mib": 142.62109375,
+          "peak_rss_mib": 152.6484375,
+          "additional_rss_mib": 10.02734375
+        }
+      ],
+      "warm_runs": [
+        {
+          "seconds": 11.855905000003986,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1147.276399397214,
+          "tokens_per_second": 997334.1554268547,
+          "mb_per_second": 4.27397149352858,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.47195462626344264,
+          "baseline_rss_mib": 152.56640625,
+          "peak_rss_mib": 153.5859375,
+          "additional_rss_mib": 1.01953125
+        },
+        {
+          "seconds": 11.98715380000067,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1134.714731031418,
+          "tokens_per_second": 986414.2228657599,
+          "mb_per_second": 4.227175261570196,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.4771793204854307,
+          "baseline_rss_mib": 152.62109375,
+          "peak_rss_mib": 153.640625,
+          "additional_rss_mib": 1.01953125
+        },
+        {
+          "seconds": 12.655192799997167,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1074.8157072725944,
+          "tokens_per_second": 934343.6474553471,
+          "mb_per_second": 4.004032242006724,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.5037723217428332,
+          "baseline_rss_mib": 152.5625,
+          "peak_rss_mib": 153.56640625,
+          "additional_rss_mib": 1.00390625
+        }
+      ],
+      "verification": {
+        "sha256": "8775a0fc3e5d90c8fbd09f24de24845fe14a48e232e81ec0603062792d5f67fd",
+        "tokens": 11824299
+      },
+      "cold_summary": {
+        "seconds": {
+          "median": 12.039857399999164,
+          "minimum": 11.976892499995301,
+          "maximum": 12.858434599998873
+        },
+        "documents_per_second": {
+          "median": 1129.747599834608,
+          "minimum": 1057.8270546246113,
+          "maximum": 1135.686907100931
+        },
+        "tokens_per_second": {
+          "median": 982096.2663561797,
+          "minimum": 919575.3112903057,
+          "maximum": 987259.3412694185
+        },
+        "mb_per_second": {
+          "median": 4.208671109344162,
+          "minimum": 3.940744077821451,
+          "maximum": 4.230796928336785
+        },
+        "bytes_per_token": {
+          "median": 4.285395692378889,
+          "minimum": 4.285395692378889,
+          "maximum": 4.285395692378889
+        },
+        "cache_hit_rate_percent": {
+          "median": 96.20606842004923,
+          "minimum": 96.20606842004923,
+          "maximum": 96.20606842004923
+        },
+        "cache_size": {
+          "median": 100000,
+          "minimum": 100000,
+          "maximum": 100000
+        },
+        "baseline_rss_mib": {
+          "median": 142.57421875,
+          "minimum": 128.11328125,
+          "maximum": 142.62109375
+        },
+        "peak_rss_mib": {
+          "median": 152.640625,
+          "minimum": 152.58203125,
+          "maximum": 152.6484375
+        },
+        "additional_rss_mib": {
+          "median": 10.06640625,
+          "minimum": 10.02734375,
+          "maximum": 24.46875
+        },
+        "estimated_corpus_hours": {
+          "median": 0.47927732210066115,
+          "minimum": 0.47677084319002316,
+          "maximum": 0.511862881490139
+        }
+      },
+      "warm_summary": {
+        "seconds": {
+          "median": 11.98715380000067,
+          "minimum": 11.855905000003986,
+          "maximum": 12.655192799997167
+        },
+        "documents_per_second": {
+          "median": 1134.714731031418,
+          "minimum": 1074.8157072725944,
+          "maximum": 1147.276399397214
+        },
+        "tokens_per_second": {
+          "median": 986414.2228657599,
+          "minimum": 934343.6474553471,
+          "maximum": 997334.1554268547
+        },
+        "mb_per_second": {
+          "median": 4.227175261570196,
+          "minimum": 4.004032242006724,
+          "maximum": 4.27397149352858
+        },
+        "bytes_per_token": {
+          "median": 4.285395692378889,
+          "minimum": 4.285395692378889,
+          "maximum": 4.285395692378889
+        },
+        "cache_hit_rate_percent": {
+          "median": 96.56973264112659,
+          "minimum": 96.56973264112659,
+          "maximum": 96.56973264112659
+        },
+        "cache_size": {
+          "median": 100000,
+          "minimum": 100000,
+          "maximum": 100000
+        },
+        "baseline_rss_mib": {
+          "median": 152.56640625,
+          "minimum": 152.5625,
+          "maximum": 152.62109375
+        },
+        "peak_rss_mib": {
+          "median": 153.5859375,
+          "minimum": 153.56640625,
+          "maximum": 153.640625
+        },
+        "additional_rss_mib": {
+          "median": 1.01953125,
+          "minimum": 1.00390625,
+          "maximum": 1.01953125
+        },
+        "estimated_corpus_hours": {
+          "median": 0.4771793204854307,
+          "minimum": 0.47195462626344264,
+          "maximum": 0.5037723217428332
+        }
+      },
+      "exact_equivalence": true,
+      "cold_comparison": {
+        "speedup": 1.1374461212470839,
+        "time_reduction_percent": 12.083747852284151,
+        "throughput_improvement_percent": 13.744612124708397,
+        "ram_change_mib": -0.11328125,
+        "ram_change_percent": -0.07415931466564378
+      },
+      "warm_comparison": {
+        "speedup": 1.1323185992661502,
+        "time_reduction_percent": 11.685633297192613,
+        "throughput_improvement_percent": 13.231859926615016,
+        "ram_change_mib": -0.21875,
+        "ram_change_percent": -0.14222583430690303
+      }
+    },
+    {
+      "status": "success",
+      "implementation": "hybrid",
+      "threshold": 64,
+      "cold_runs": [
+        {
+          "seconds": 12.3434283999959,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1101.9628873939528,
+          "tokens_per_second": 957942.8515989875,
+          "mb_per_second": 4.105164169787449,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.49136174229868335,
+          "baseline_rss_mib": 127.29296875,
+          "peak_rss_mib": 151.73046875,
+          "additional_rss_mib": 24.4375
+        },
+        {
+          "seconds": 12.259346299993922,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1109.520823309049,
+          "tokens_per_second": 964513.0099641498,
+          "mb_per_second": 4.133319898143763,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.488014639223729,
+          "baseline_rss_mib": 141.734375,
+          "peak_rss_mib": 151.8046875,
+          "additional_rss_mib": 10.0703125
+        },
+        {
+          "seconds": 12.511080800002674,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1087.1962396723625,
+          "tokens_per_second": 945106.1174504982,
+          "mb_per_second": 4.050153684563301,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9895888,
+          "cache_misses": 390249,
+          "cache_hit_rate_percent": 96.20606842004923,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.49803557494050515,
+          "baseline_rss_mib": 141.78515625,
+          "peak_rss_mib": 151.8125,
+          "additional_rss_mib": 10.02734375
+        }
+      ],
+      "warm_runs": [
+        {
+          "seconds": 12.331252700008918,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1103.050949559258,
+          "tokens_per_second": 958888.710470709,
+          "mb_per_second": 4.109217549321923,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.49087705741491866,
+          "baseline_rss_mib": 151.71875,
+          "peak_rss_mib": 152.82421875,
+          "additional_rss_mib": 1.10546875
+        },
+        {
+          "seconds": 12.251967399992282,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1110.189046047296,
+          "tokens_per_second": 965093.8999403026,
+          "mb_per_second": 4.1358092415453145,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.4877209032337301,
+          "baseline_rss_mib": 151.78515625,
+          "peak_rss_mib": 153.00390625,
+          "additional_rss_mib": 1.21875
+        },
+        {
+          "seconds": 12.28340919999755,
+          "documents": 13602,
+          "input_bytes": 50671800,
+          "tokens": 11824299,
+          "documents_per_second": 1107.347298989495,
+          "tokens_per_second": 962623.5524256864,
+          "mb_per_second": 4.1252228249475,
+          "bytes_per_token": 4.285395692378889,
+          "cache_hits": 9933295,
+          "cache_misses": 352842,
+          "cache_hit_rate_percent": 96.56973264112659,
+          "cache_size": 100000,
+          "estimated_corpus_hours": 0.48897252451194806,
+          "baseline_rss_mib": 151.734375,
+          "peak_rss_mib": 152.8984375,
+          "additional_rss_mib": 1.1640625
+        }
+      ],
+      "verification": {
+        "sha256": "8775a0fc3e5d90c8fbd09f24de24845fe14a48e232e81ec0603062792d5f67fd",
+        "tokens": 11824299
+      },
+      "cold_summary": {
+        "seconds": {
+          "median": 12.3434283999959,
+          "minimum": 12.259346299993922,
+          "maximum": 12.511080800002674
+        },
+        "documents_per_second": {
+          "median": 1101.9628873939528,
+          "minimum": 1087.1962396723625,
+          "maximum": 1109.520823309049
+        },
+        "tokens_per_second": {
+          "median": 957942.8515989875,
+          "minimum": 945106.1174504982,
+          "maximum": 964513.0099641498
+        },
+        "mb_per_second": {
+          "median": 4.105164169787449,
+          "minimum": 4.050153684563301,
+          "maximum": 4.133319898143763
+        },
+        "bytes_per_token": {
+          "median": 4.285395692378889,
+          "minimum": 4.285395692378889,
+          "maximum": 4.285395692378889
+        },
+        "cache_hit_rate_percent": {
+          "median": 96.20606842004923,
+          "minimum": 96.20606842004923,
+          "maximum": 96.20606842004923
+        },
+        "cache_size": {
+          "median": 100000,
+          "minimum": 100000,
+          "maximum": 100000
+        },
+        "baseline_rss_mib": {
+          "median": 141.734375,
+          "minimum": 127.29296875,
+          "maximum": 141.78515625
+        },
+        "peak_rss_mib": {
+          "median": 151.8046875,
+          "minimum": 151.73046875,
+          "maximum": 151.8125
+        },
+        "additional_rss_mib": {
+          "median": 10.0703125,
+          "minimum": 10.02734375,
+          "maximum": 24.4375
+        },
+        "estimated_corpus_hours": {
+          "median": 0.49136174229868335,
+          "minimum": 0.488014639223729,
+          "maximum": 0.49803557494050515
+        }
+      },
+      "warm_summary": {
+        "seconds": {
+          "median": 12.28340919999755,
+          "minimum": 12.251967399992282,
+          "maximum": 12.331252700008918
+        },
+        "documents_per_second": {
+          "median": 1107.347298989495,
+          "minimum": 1103.050949559258,
+          "maximum": 1110.189046047296
+        },
+        "tokens_per_second": {
+          "median": 962623.5524256864,
+          "minimum": 958888.710470709,
+          "maximum": 965093.8999403026
+        },
+        "mb_per_second": {
+          "median": 4.1252228249475,
+          "minimum": 4.109217549321923,
+          "maximum": 4.1358092415453145
+        },
+        "bytes_per_token": {
+          "median": 4.285395692378889,
+          "minimum": 4.285395692378889,
+          "maximum": 4.285395692378889
+        },
+        "cache_hit_rate_percent": {
+          "median": 96.56973264112659,
+          "minimum": 96.56973264112659,
+          "maximum": 96.56973264112659
+        },
+        "cache_size": {
+          "median": 100000,
+          "minimum": 100000,
+          "maximum": 100000
+        },
+        "baseline_rss_mib": {
+          "median": 151.734375,
+          "minimum": 151.71875,
+          "maximum": 151.78515625
+        },
+        "peak_rss_mib": {
+          "median": 152.8984375,
+          "minimum": 152.82421875,
+          "maximum": 153.00390625
+        },
+        "additional_rss_mib": {
+          "median": 1.1640625,
+          "minimum": 1.10546875,
+          "maximum": 1.21875
+        },
+        "estimated_corpus_hours": {
+          "median": 0.48897252451194806,
+          "minimum": 0.4877209032337301,
+          "maximum": 0.49087705741491866
+        }
+      },
+      "exact_equivalence": true,
+      "cold_comparison": {
+        "speedup": 1.109472073415324,
+        "time_reduction_percent": 9.867041815512552,
+        "throughput_improvement_percent": 10.947207341532414,
+        "ram_change_mib": -0.94921875,
+        "ram_change_percent": -0.6214039125431531
+      },
+      "warm_comparison": {
+        "speedup": 1.1050089579371316,
+        "time_reduction_percent": 9.50299607825496,
+        "throughput_improvement_percent": 10.500895793713163,
+        "ram_change_mib": -0.90625,
+        "ram_change_percent": -0.5892213135571697
+      }
+    }
+  ],
+  "best_cold_threshold": 16,
+  "best_warm_threshold": 32,
+  "all_candidates_equivalent": true
+}

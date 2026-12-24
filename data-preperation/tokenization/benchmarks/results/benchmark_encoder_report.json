@@ -1,0 +1,208 @@
+{
+    "project": "Tessera-LM",
+    "component": "Tessera-BPE Encoder",
+    "version": "1.0.0",
+    "implementation_language": "Python",
+    "benchmark_status": "PASSED",
+
+    "tokenizer": {
+        "algorithm": "Byte-Level BPE",
+        "vocab_size": 32000,
+        "base_tokens": 256,
+        "learned_tokens": 31741,
+        "special_tokens": 3,
+        "encoding": "UTF-8",
+        "normalization": null,
+        "cache_capacity": 100000,
+        "selected_heap_threshold_bytes": 16
+    },
+
+    "optimizations": [
+        "Direct vocabulary lookup",
+        "Hybrid reference and heap-based BPE encoding",
+        "Incremental neighboring pair updates",
+        "Lazy invalidation of stale heap entries",
+        "LRU segment caching",
+        "Compiled regex pretokenization",
+        "Memory-efficient iterator-based document encoding"
+    ],
+
+    "algorithmic_complexity": {
+        "reference_encoder_worst_case": "O(n^2)",
+        "heap_encoder_worst_case": "O(n log n)",
+        "heap_encoder_auxiliary_space": "O(n)"
+    },
+
+    "benchmark_configuration": {
+        "sample_bytes": 50671800,
+        "sample_mb": 50.6718,
+        "sample_documents": 13602,
+        "tokens_per_pass": 11824299,
+        "random_seed": 42,
+        "repetitions": 3,
+        "configurations_tested": 4,
+        "heap_thresholds_tested": [16, 32, 64],
+        "timed_passes": 24,
+        "verification_passes": 4,
+        "total_bytes_processed": 1418810400,
+        "total_tokens_processed": 331080372,
+        "measurement": "Median of three runs",
+        "execution": "Single-process encoding with isolated benchmark workers"
+    },
+
+    "reference_encoder": {
+        "cold_cache": {
+            "encoding_seconds": 13.694689,
+            "tokens_per_second": 863422.23,
+            "mb_per_second": 3.700106,
+            "documents_per_second": 993.23,
+            "peak_rss_mib": 152.753906
+        },
+        "warm_cache": {
+            "encoding_seconds": 13.573277,
+            "tokens_per_second": 871145.47,
+            "mb_per_second": 3.733203,
+            "peak_rss_mib": 153.804688
+        }
+    },
+
+    "optimized_encoder": {
+        "heap_threshold_bytes": 16,
+        "cold_cache": {
+            "encoding_seconds": 11.987787,
+            "tokens_per_second": 986362.12,
+            "mb_per_second": 4.226952,
+            "documents_per_second": 1134.65,
+            "peak_rss_mib": 152.953125,
+            "cache_hits": 9895888,
+            "cache_misses": 390249,
+            "cache_hit_rate_percent": 96.2061
+        },
+        "warm_cache": {
+            "encoding_seconds": 12.084972,
+            "tokens_per_second": 978430.00,
+            "mb_per_second": 4.192960,
+            "peak_rss_mib": 154.0,
+            "cache_hits": 9933295,
+            "cache_misses": 352842,
+            "cache_hit_rate_percent": 96.5697
+        }
+    },
+
+    "performance_improvements": {
+        "cold_cache": {
+            "speedup_multiplier": 1.142387,
+            "throughput_improvement_percent": 14.2387,
+            "execution_time_reduction_percent": 12.4640,
+            "additional_peak_rss_mib": 0.199219,
+            "peak_rss_increase_percent": 0.1304
+        },
+        "warm_cache": {
+            "speedup_multiplier": 1.123153,
+            "throughput_improvement_percent": 12.3153,
+            "execution_time_reduction_percent": 10.9650,
+            "additional_peak_rss_mib": 0.195313,
+            "peak_rss_increase_percent": 0.1270
+        }
+    },
+
+    "heap_threshold_comparison": {
+        "16": {
+            "cold_mb_per_second": 4.226952,
+            "warm_mb_per_second": 4.192960,
+            "cold_speedup": 1.142387,
+            "exact_equivalence": true
+        },
+        "32": {
+            "cold_mb_per_second": 4.208671,
+            "warm_mb_per_second": 4.227175,
+            "cold_speedup": 1.137446,
+            "exact_equivalence": true
+        },
+        "64": {
+            "cold_mb_per_second": 4.105164,
+            "warm_mb_per_second": 4.125223,
+            "cold_speedup": 1.109472,
+            "exact_equivalence": true
+        },
+        "best_cold_threshold": 16,
+        "best_warm_threshold": 32,
+        "recommended_production_threshold": 16
+    },
+
+    "correctness_validation": {
+        "vocabulary_tests_passed": 26,
+        "tokenizer_tests_passed": 19,
+        "total_tests_passed": 45,
+        "total_tests_failed": 0,
+        "test_pass_rate_percent": 100,
+        "vocabulary_segment_comparisons": 31997,
+        "random_byte_segment_tests": 2000,
+        "random_heap_equivalence_tests": 1000,
+        "random_unicode_roundtrip_tests": 500,
+        "repeated_segment_stress_cases": 28,
+        "benchmark_tokens_verified_per_configuration": 11824299,
+        "all_candidates_equivalent": true,
+        "benchmark_token_equivalence_percent": 100,
+        "verification_method": "SHA-256 over token IDs and document boundaries",
+        "reference_sha256": "8775a0fc3e5d90c8fbd09f24de24845fe14a48e232e81ec0603062792d5f67fd"
+    },
+
+    "compression_and_storage": {
+        "measured_bytes_per_token": 4.285396,
+        "binary_token_dtype": "uint16",
+        "storage_bytes_per_token": 2,
+        "estimated_storage_reduction_percent": 53.33,
+        "estimated_storage_compression_ratio": 2.1427
+    },
+
+    "full_corpus_projection": {
+        "status": "ESTIMATED",
+        "corpus_bytes": 7261634228,
+        "corpus_gb": 7.261634,
+        "corpus_documents": 1688162,
+        "estimated_tokens": 1694500000,
+        "estimated_tokens_billions": 1.6945,
+        "estimated_uint16_storage_gb": 3.389,
+        "reference_encoding_minutes": 32.71,
+        "optimized_encoding_minutes": 28.63,
+        "estimated_minutes_saved": 4.08,
+        "estimated_end_to_end_minutes": {
+            "minimum": 35,
+            "maximum": 50
+        }
+    },
+
+    "hardware_environment": {
+        "operating_system": "Windows 11",
+        "python_version": "3.12.10",
+        "logical_cpu_cores": 12,
+        "system_ram_mib": 16055.36,
+        "parallel_encoding": false,
+        "gpu_acceleration": false,
+        "native_encoder_extensions": false
+    },
+
+    "resume_highlights": {
+        "encoding_throughput": "986K tokens/sec",
+        "throughput_improvement": "14.24%",
+        "execution_time_reduction": "12.46%",
+        "peak_memory": "Approximately 153 MiB",
+        "additional_memory_cost": "0.13%",
+        "cache_hit_rate": "96.21%",
+        "correctness": "Identical reference token sequences across 11.8M benchmark tokens per configuration",
+        "testing": "45/45 vocabulary and tokenizer tests passed",
+        "summary": "Developed and optimized a custom Python byte-level BPE encoder with a 32K vocabulary, hybrid heap-based merging, incremental pair updates, direct vocabulary lookup and LRU caching, achieving 986K tokens/sec, 14.24% higher throughput and identical reference token sequences with approximately 153 MiB peak process memory."
+    },
+
+    "benchmark_limitations": [
+        "Full corpus tokenization time is extrapolated rather than measured.",
+        "Corpus token count and binary storage size are estimates.",
+        "Encoding benchmarks exclude corpus reading and binary shard writing.",
+        "Warm-cache benchmarks repeat the same documents.",
+        "Peak RSS is sampled at 20ms intervals.",
+        "Corpus sample may not represent every source proportionally.",
+        "The performance difference between thresholds 16 and 32 is within observed runtime variation.",
+        "Individual contributions of each optimization were not benchmarked separately."
+    ]
+}
