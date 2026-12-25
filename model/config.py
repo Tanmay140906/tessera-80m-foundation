@@ -26,7 +26,7 @@ class ModelConfig:
     init_std: float = 0.02
     bias: bool = False
 
-    # Weight tying
+    # Weight tying -> using the same set of weights for input embedding layer and head output layer
     tie_embeddings: bool = True
 
     # Tokenizer special tokens
@@ -34,18 +34,20 @@ class ModelConfig:
     bos_token_id: int = 31_998
     eos_token_id: int = 31_999
 
+    #@property allows us to call functions using .function and no need of using parenthesis.
+
     @property
     def head_dim(self) -> int:
         return self.d_model // self.n_heads
 
-    @property
+    @property #here we are multiplying them coz we are using GQA and since there are less no of kv heads, we concatenate the embeddings horizonatally, so width increases and dim increases.
     def kv_dim(self) -> int:
         return self.n_kv_heads * self.head_dim
 
     @property
     def n_rep(self) -> int:
         return self.n_heads // self.n_kv_heads
-
+    
     @property
     def num_parameters(self) -> int:
 
@@ -53,7 +55,8 @@ class ModelConfig:
         kv = self.kv_dim
         ff = self.d_ff
 
-        embeddings = self.vocab_size * d
+        embeddings = self.vocab_size * d # since we are weight tying, we don't have to do into 2
+
 
         attention = 2 * d * d + 2 * d * kv
         feed_forward = 3 * d * ff
@@ -81,6 +84,7 @@ class ModelConfig:
             + lm_head
         )
 
+    #this is simple error handling and checking for anomalies in our initialized and designed architecture
     def __post_init__(self):
 
         dimensions = (
