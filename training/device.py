@@ -1,7 +1,12 @@
-from dataclasses import dataclass
+
 from contextlib import nullcontext
+from dataclasses import dataclass
 
 import torch
+
+from model.attention_backend import (
+    scaled_dot_product_attention,
+)
 
 
 @dataclass(frozen=True)
@@ -9,6 +14,7 @@ class DeviceConfig:
 
     device: torch.device
     dtype: torch.dtype
+
     use_amp: bool
     use_grad_scaler: bool
 
@@ -19,18 +25,18 @@ class DeviceConfig:
 
         return torch.autocast(
             device_type=self.device.type,
-            dtype=self.dtype
+            dtype=self.dtype,
         )
 
     def create_grad_scaler(self):
 
         return torch.amp.GradScaler(
             "cuda",
-            enabled=self.use_grad_scaler
+            enabled=self.use_grad_scaler,
         )
 
 
-def detect_device() -> DeviceConfig:
+def detect_device():
 
     if not torch.cuda.is_available():
 
@@ -38,28 +44,101 @@ def detect_device() -> DeviceConfig:
             device=torch.device("cpu"),
             dtype=torch.float32,
             use_amp=False,
-            use_grad_scaler=False
+            use_grad_scaler=False,
         )
 
-    device = torch.device("cuda")
-
-    if torch.cuda.is_bf16_supported(
+    bf16_supported = torch.cuda.is_bf16_supported(
         including_emulation=False
-    ):
-        dtype = torch.bfloat16
-
-    else:
-        dtype = torch.float16
+    )
 
     return DeviceConfig(
-        device=device,
-        dtype=dtype,
+        device=torch.device("cuda"),
+        dtype=(
+            torch.bfloat16
+            if bf16_supported
+            else torch.float16
+        ),
         use_amp=True,
-        use_grad_scaler=(dtype == torch.float16)
+        use_grad_scaler=not bf16_supported,
     )
 
 
-def print_device_info(config: DeviceConfig):
+def select_gqa_mode(
+    model_config,
+    device_config,
+    requested_mode="auto",
+):
+
+    modes = (
+        ("native", "expanded")
+        if requested_mode == "auto"
+        else (requested_mode,)
+    )
+
+    errors = []
+
+    for mode in modes:
+
+        try:
+
+            q = torch.randn(
+                1,
+                model_config.n_heads,
+                32,
+                model_config.head_dim,
+                device=device_config.device,
+                dtype=device_config.dtype,
+                requires_grad=True,
+            )
+
+            k = torch.randn(
+                1,
+                model_config.n_kv_heads,
+                32,
+                model_config.head_dim,
+                device=device_config.device,
+                dtype=device_config.dtype,
+                requires_grad=True,
+            )
+
+            v = torch.randn_like(
+                k,
+                requires_grad=True,
+            )
+
+            output = scaled_dot_product_attention(
+                q,
+                k,
+                v,
+                is_causal=True,
+                gqa_mode=mode,
+            )
+
+            output.float().square().mean().backward()
+
+            if device_config.device.type == "cuda":
+                torch.cuda.synchronize()
+
+            if not torch.isfinite(output).all():
+                raise RuntimeError(
+                    "Non-finite attention output"
+                )
+
+            print(f"Selected GQA mode: {mode}")
+
+            return mode
+
+        except (RuntimeError, NotImplementedError) as exc:
+
+            errors.append(f"{mode}: {exc}")
+
+    raise RuntimeError(
+        "No compatible GQA backend:\n"
+        + "\n".join(errors)
+    )
+
+
+def print_device_info(config):
 
     print(f"PyTorch: {torch.__version__}")
     print(f"Device: {config.device}")
@@ -69,25 +148,17 @@ def print_device_info(config: DeviceConfig):
 
     if config.device.type == "cuda":
 
-        props = torch.cuda.get_device_properties(
+        properties = torch.cuda.get_device_properties(
             config.device
         )
 
-        print(f"GPU: {props.name}")
-        print(f"CUDA: {torch.version.cuda}")
+        print(f"GPU: {properties.name}")
 
         print(
-            f"VRAM: "
-            f"{props.total_memory / 1024**3:.2f} GiB"
-        )
-
-        print(
-            f"Compute capability: "
-            f"{props.major}.{props.minor}"
+            "VRAM: "
+            f"{properties.total_memory / 1024**3:.2f} GiB"
         )
 
 
 if __name__ == "__main__":
-
-    config = detect_device()
-    print_device_info(config)
+    print_device_info(detect_device())

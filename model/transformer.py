@@ -4,6 +4,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from .loss import chunked_linear_cross_entropy
 from inference.kv_cache import KVCache
 from .config import ModelConfig
 from .embeddings import TokenEmbedding
@@ -101,7 +102,9 @@ class TesseraLM(nn.Module):
         input_ids: torch.Tensor,
         targets: torch.Tensor | None = None,
         last_token_only: bool = False,
-        kv_cache: KVCache | None = None
+        kv_cache: KVCache | None = None,
+        return_logits=True,
+        loss_chunk_size=256,
     ):
 
         if input_ids.ndim != 2:
@@ -116,6 +119,11 @@ class TesseraLM(nn.Module):
 
         position_offset = 0
 
+        if not return_logits and targets is None:
+            raise ValueError(
+                "Targets are required when return_logits=False"
+            )
+        
         if kv_cache is not None:
 
             if self.training or torch.is_grad_enabled():
@@ -186,27 +194,40 @@ class TesseraLM(nn.Module):
                     layer_idx=layer_idx
                 )
 
+        
         x = self.final_norm(x)
 
         if last_token_only:
             x = x[:, -1:, :]
 
+        # V2: Memory-efficient loss-only path
+        if not return_logits:
+            loss = chunked_linear_cross_entropy(
+                hidden_states=x,
+                weight=self.lm_head.weight,
+                targets=targets,
+                chunk_size=loss_chunk_size,
+                ignore_index=-100,
+            )
+
+            return None, loss
+
+        # V1: Standard full vocabulary projection
         logits = self.lm_head(x)
 
         loss = None
 
         if targets is not None:
-
             loss = F.cross_entropy(
                 logits.reshape(
-                    -1,
-                    self.config.vocab_size
+                    -1, self.config.vocab_size
                 ).float(),
                 targets.reshape(-1),
-                ignore_index=-100
+                ignore_index=-100,
             )
 
         return logits, loss
+
 
     def count_parameters(self):
 

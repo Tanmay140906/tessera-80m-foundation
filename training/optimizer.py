@@ -1,63 +1,69 @@
+
 import torch
-import torch.nn as nn
-
-from .config import TrainingConfig
 
 
-def create_optimizer(
-    model: nn.Module,
-    config: TrainingConfig,
-    device: torch.device
-) -> torch.optim.AdamW:
+def create_optimizer(model, config, device):
 
-    decay_params = []
-    no_decay_params = []
+    decay = []
+    no_decay = []
 
-    for name, param in model.named_parameters():
+    for name, parameter in model.named_parameters():
 
-        if not param.requires_grad:
+        if not parameter.requires_grad:
             continue
 
-        if param.ndim >= 2:
-            decay_params.append(param)
-
+        if parameter.ndim >= 2:
+            decay.append(parameter)
         else:
-            no_decay_params.append(param)
+            no_decay.append(parameter)
 
-    param_groups = [
+    groups = [
         {
-            "params": decay_params,
-            "weight_decay": config.weight_decay
+            "params": decay,
+            "weight_decay": config.weight_decay,
         },
         {
-            "params": no_decay_params,
-            "weight_decay": 0.0
-        }
+            "params": no_decay,
+            "weight_decay": 0.0,
+        },
     ]
+
+    kwargs = {
+        "lr": config.learning_rate,
+        "betas": (config.beta1, config.beta2),
+        "eps": config.adam_eps,
+    }
 
     use_fused = device.type == "cuda"
 
-    optimizer = torch.optim.AdamW(
-        param_groups,
-        lr=config.learning_rate,
-        betas=(
-            config.beta1,
-            config.beta2
-        ),
-        eps=config.adam_eps,
-        fused=use_fused
+    try:
+
+        optimizer = torch.optim.AdamW(
+            groups,
+            fused=use_fused,
+            **kwargs,
+        )
+
+    except (RuntimeError, TypeError, ValueError):
+
+        use_fused = False
+
+        optimizer = torch.optim.AdamW(
+            groups,
+            fused=False,
+            **kwargs,
+        )
+
+    print(
+        "Decay parameters: "
+        f"{sum(p.numel() for p in decay):,}"
     )
 
-    decay_count = sum(
-        p.numel() for p in decay_params
+    print(
+        "No-decay parameters: "
+        f"{sum(p.numel() for p in no_decay):,}"
     )
 
-    no_decay_count = sum(
-        p.numel() for p in no_decay_params
-    )
-
-    print(f"Decay parameters: {decay_count:,}")
-    print(f"No-decay parameters: {no_decay_count:,}")
     print(f"Fused AdamW: {use_fused}")
 
     return optimizer
