@@ -7,6 +7,11 @@ from dataclasses import asdict
 import numpy as np
 import torch
 
+import hashlib
+import shutil
+import tempfile
+import time
+import json
 
 def capture_rng_state():
 
@@ -57,6 +62,24 @@ class CheckpointManager:
 
         self.keep_last = keep_last
 
+    @staticmethod
+    def sha256(path):
+
+        digest = hashlib.sha256()
+
+        with open(path, "rb") as file:
+
+            while True:
+
+                chunk = file.read(8 * 1024 * 1024)
+
+                if not chunk:
+                    break
+
+                digest.update(chunk)
+
+        return digest.hexdigest()
+
     def save(
         self,
         model,
@@ -74,8 +97,10 @@ class CheckpointManager:
             / f"step_{step:08d}.pt"
         )
 
-        temporary = destination.with_suffix(
-            ".tmp"
+        temporary = destination.with_suffix(".part")
+
+        checksum_path = destination.with_suffix(
+            ".sha256"
         )
 
         state = {
@@ -89,18 +114,183 @@ class CheckpointManager:
             "rng": capture_rng_state(),
         }
 
-        with temporary.open("wb") as file:
+        self.directory.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
-            torch.save(state, file)
+        # Serialize to local storage first.
+        with tempfile.TemporaryDirectory(
+            prefix="tessera_checkpoint_"
+        ) as directory:
 
-            file.flush()
-            os.fsync(file.fileno())
+            local_path = (
+                Path(directory) / destination.name
+            )
 
-        os.replace(temporary, destination)
+            print(
+                f"Serializing checkpoint {step} locally...",
+                flush=True
+            )
 
-        self.prune()
+            with local_path.open("wb") as file:
 
-        print(f"Checkpoint saved: {destination}")
+                torch.save(state, file)
+
+                file.flush()
+
+                os.fsync(file.fileno())
+
+            expected_size = local_path.stat().st_size
+
+            expected_hash = self.sha256(local_path)
+
+            print(
+                f"Local checkpoint size: "
+                f"{expected_size / 2**20:.2f} MiB",
+                flush=True
+            )
+
+            print(
+                f"SHA-256: {expected_hash}",
+                flush=True
+            )
+
+            # Retry copying to persistent storage.
+            for attempt in range(1, 4):
+
+                try:
+
+                    print(
+                        f"Drive save attempt {attempt}/3",
+                        flush=True
+                    )
+
+                    if destination.exists():
+
+                        if (
+                            destination.stat().st_size
+                            == expected_size
+                            and self.sha256(destination)
+                            == expected_hash
+                        ):
+
+                            print(
+                                "Identical checkpoint already saved.",
+                                flush=True
+                            )
+
+                            break
+
+                        raise FileExistsError(
+                            f"Refusing to overwrite an "
+                            f"existing checkpoint: {destination}"
+                        )
+
+                    with local_path.open("rb") as source:
+
+                        with temporary.open("wb") as target:
+
+                            shutil.copyfileobj(
+                                source,
+                                target,
+                                length=8 * 1024 * 1024
+                            )
+
+                            target.flush()
+
+                            os.fsync(target.fileno())
+
+                    # Verify temporary Drive file.
+                    if temporary.stat().st_size != expected_size:
+
+                        raise IOError(
+                            "Checkpoint size mismatch"
+                        )
+
+                    if self.sha256(temporary) != expected_hash:
+
+                        raise IOError(
+                            "Checkpoint checksum mismatch"
+                        )
+
+                    os.replace(
+                        temporary,
+                        destination
+                    )
+
+                    # Verify final destination.
+                    if not destination.is_file():
+
+                        raise IOError(
+                            "Final checkpoint missing"
+                        )
+
+                    if destination.stat().st_size != expected_size:
+
+                        raise IOError(
+                            "Final checkpoint size mismatch"
+                        )
+
+                    if self.sha256(destination) != expected_hash:
+
+                        raise IOError(
+                            "Final checkpoint checksum mismatch"
+                        )
+
+                    break
+
+                except OSError as error:
+
+                    print(
+                        f"Checkpoint save error: {error}",
+                        flush=True
+                    )
+
+                    if attempt == 3:
+                        raise
+
+                    time.sleep(5)
+
+            checksum_path.write_text(
+                expected_hash + "\n",
+                encoding="utf-8"
+            )
+
+            audit_record = {
+                "timestamp": time.time(),
+                "step": step,
+                "path": str(destination),
+                "size_bytes": expected_size,
+                "sha256": expected_hash,
+                "status": "verified"
+            }
+
+            audit_path = (
+                self.directory
+                / "checkpoint_audit.jsonl"
+            )
+
+            with audit_path.open(
+                "a",
+                encoding="utf-8"
+            ) as file:
+
+                file.write(
+                    json.dumps(audit_record) + "\n"
+                )
+
+                file.flush()
+
+                os.fsync(file.fileno())
+
+        print(
+            f"Checkpoint saved and verified: "
+            f"{destination}",
+            flush=True
+        )
+
+        # NO AUTOMATIC CHECKPOINT DELETION.
 
         return destination
 
@@ -115,15 +305,6 @@ class CheckpointManager:
             if checkpoints
             else None
         )
-
-    def prune(self):
-
-        checkpoints = sorted(
-            self.directory.glob("step_*.pt")
-        )
-
-        for path in checkpoints[:-self.keep_last]:
-            path.unlink()
 
     def load(
         self,
